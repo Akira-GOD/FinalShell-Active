@@ -1,400 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FinalShell 离线激活码生成器</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      min-height: 100vh;
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-
-    .container {
-      background: rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      padding: 2rem;
-      max-width: 560px;
-      width: 100%;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
-    }
-
-    .header {
-      text-align: center;
-      margin-bottom: 1.5rem;
-    }
-
-    .header h1 {
-      font-size: 1.5rem;
-      color: #e2e8f0;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-    }
-
-    .header .subtitle {
-      font-size: 0.8rem;
-      color: #64748b;
-      margin-top: 0.3rem;
-    }
-
-    .input-group {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .input-group input {
-      flex: 1;
-      padding: 0.75rem 1rem;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #e2e8f0;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .input-group input::placeholder {
-      color: #64748b;
-    }
-
-    .input-group input:focus {
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .btn-generate-full {
-      flex: 1;
-      width: 100%;
-      padding: 0.7rem 1rem;
-      border: none;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      letter-spacing: 0.3px;
-      background: linear-gradient(135deg, #3b82f6, #2563eb);
-      color: #fff;
-    }
-
-    .btn-generate-full:hover {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
-    }
-
-    .result {
-      margin-top: 1.5rem;
-      background: rgba(0, 0, 0, 0.3);
-      border-radius: 12px;
-      padding: 1.25rem;
-      min-height: 120px;
-      display: none;
-    }
-
-    .result.show {
-      display: block;
-    }
-
-    .result pre {
-      color: #cbd5e1;
-      font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
-      font-size: 0.85rem;
-      line-height: 1.8;
-      white-space: pre-wrap;
-      word-break: break-all;
-      margin: 0;
-    }
-
-    .result .version-label {
-      color: #60a5fa;
-      font-weight: 600;
-      margin-top: 0.8rem;
-      display: block;
-    }
-
-    .result .version-label:first-child {
-      margin-top: 0;
-    }
-
-    .result .code-line {
-      color: #a5b4fc;
-    }
-
-    .result .code-value {
-      color: #4ade80;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-    }
-
-    .copy-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 26px;
-      height: 26px;
-      margin-left: 0.5rem;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.06);
-      color: #94a3b8;
-      font-size: 0.75rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      vertical-align: middle;
-      line-height: 1;
-    }
-
-    .copy-icon:hover {
-      background: rgba(255, 255, 255, 0.15);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.25);
-    }
-
-    .copy-icon.copied {
-      background: rgba(34, 197, 94, 0.2);
-      border-color: rgba(34, 197, 94, 0.4);
-      color: #4ade80;
-    }
-
-    .toast {
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #ef4444;
-      color: #fff;
-      padding: 0.7rem 1.5rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-      z-index: 999;
-      box-shadow: 0 5px 20px rgba(239, 68, 68, 0.4);
-    }
-
-    .toast.show {
-      opacity: 1;
-    }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101722"><meta name="description" content="在浏览器里生成 SSH 连接命令，快速复制 OpenWrt 只读排查命令。">
+<title>SSH 连接助手 · OpenWrt 排查</title>
+<style>
+:root{color-scheme:dark;--bg:#0f1621;--panel:#151f2d;--ink:#edf4ff;--muted:#aab9cc;--line:#344357;--mint:#93f0c7;--mono:ui-monospace,Consolas,monospace;font-family:system-ui,"Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at top right,#203847 0,transparent 50%),var(--bg);font-size:16px;line-height:1.6}h1,h2,p{margin:0}main,header,footer{width:min(1120px,calc(100% - 36px));margin:auto}header,footer{padding:1.05rem 0;display:flex;justify-content:space-between;gap:.6rem;align-items:center;color:var(--muted);font-size:.86rem}header{border-bottom:1px solid var(--line)}.brand{color:var(--mint);font:700 .84rem/1.2 var(--mono);letter-spacing:.12em}.hero{padding:clamp(2.3rem,6vw,5rem) 0 clamp(1.65rem,4vw,3rem)}.eyebrow{color:var(--mint);font:700 .83rem/1.3 var(--mono);letter-spacing:.1em}h1{font-size:clamp(2.5rem,7vw,5rem);letter-spacing:-.055em;line-height:1.15;margin:.5rem 0 .85rem}.hero>p:last-child,.sub,.message{color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}.panel{padding:clamp(1rem,3vw,1.65rem);border:1px solid var(--line);border-radius:1rem;background:var(--panel);min-width:0;box-shadow:0 14px 30px #090f193a}h2{font-size:1.25rem;margin-bottom:.25rem}.sub{font-size:.92rem}.fields{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.1rem}.fields label:first-child{grid-column:1/-1}label{display:flex;flex-direction:column;gap:.27rem;font-size:.92rem;font-weight:700;min-width:0}input,button,textarea{font:inherit}input,textarea{background:#0d1622;color:var(--ink);border:1px solid #42536b;border-radius:.55rem;padding:.65rem .72rem;width:100%;min-width:0;min-height:46px}input::placeholder{color:#8193aa}button{cursor:pointer;min-height:44px;border:1px solid #52617a;background:#263549;color:var(--ink);border-radius:.52rem;padding:.54rem .78rem;font-weight:720;white-space:nowrap}button:hover{background:#35465d}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.accent{background:var(--mint);border-color:var(--mint);color:#10231e}.accent:hover{background:#b5f5d8}.row{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.9rem}.message{font-size:.86rem;min-height:1.45rem;margin-top:.4rem}.error{color:#ffb3b3}textarea{font-family:var(--mono);font-size:.88rem;resize:vertical;margin-top:.55rem}textarea::placeholder{color:#8193aa}.check{padding:.77rem 0;border-bottom:1px solid var(--line)}.check:last-of-type{border-bottom:0}.check header{width:100%;display:flex;justify-content:space-between;border:0;padding:0;gap:.45rem}.check h3{margin:0;color:var(--ink);font-size:.94rem}.check button{min-height:43px;font-size:.85rem}.check pre{margin:.4rem 0 0;padding:.46rem .65rem;background:#0d1622;border-radius:.45rem;white-space:pre-wrap;overflow-wrap:anywhere;font:500 .79rem/1.6 var(--mono);color:#bdecd9}.check>p{margin-top:.3rem;color:var(--muted);font-size:.84rem}footer{border-top:1px solid var(--line);margin-top:2rem;flex-wrap:wrap}@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}@media(max-width:340px){.fields{grid-template-columns:1fr}main,header,footer{width:calc(100% - 24px)}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>🔑 FinalShell 离线激活码生成器</h1>
-      <p class="subtitle">支持 v3.9.6 ~ v4.6 多个版本</p>
-    </div>
-
-    <div class="input-group">
-      <input
-        id="machineCode"
-        type="text"
-        placeholder="请输入机器码，例如：xxxx-xxxx-xxxx-xxxx"
-        autocomplete="off"
-        spellcheck="false"
-      />
-    </div>
-
-    <div class="btn-group">
-      <button id="btnGenerate" class="btn-generate-full">⚡ 生成授权码</button>
-    </div>
-
-    <div id="output" class="result"></div>
-  </div>
-
-  <div id="toast" class="toast"></div>
-
-  <script src="crypto-js.min.js"></script>
-  <script>
-    (function () {
-      // ==========================================
-      // 工具函数
-      // ==========================================
-      const md5 = (str) => CryptoJS.MD5(str).toString();
-      const keccak384 = (str) =>
-        CryptoJS.SHA3(str, { outputLength: 384 }).toString();
-      const sliceHash = (hash) => hash.slice(12, 28);
-
-      // ==========================================
-      // 版本配置（数据驱动）
-      // ==========================================
-      const VERSION_CONFIGS = [
-        {
-          label: "FinalShell < 3.9.6",
-          algorithm: "md5",
-          editions: [
-            { name: "高级版", salt: ["61305", "8552"], slice: [8, 24] },
-            { name: "专业版", salt: ["2356", "13593"], slice: [8, 24] },
-          ],
-        },
-        {
-          label: "FinalShell ≥ 3.9.6",
-          algorithm: "keccak384",
-          editions: [
-            { name: "高级版", salt: "hSf(78cvVlS5E" },
-            { name: "专业版", salt: "FF3Go(*Xvbb5s2" },
-          ],
-        },
-        {
-          label: "FinalShell 4.5",
-          algorithm: "keccak384",
-          editions: [
-            { name: "高级版", salt: "wcegS3gzA$" },
-            { name: "专业版", salt: "b(xxkHn%z);x" },
-          ],
-        },
-        {
-          label: "FinalShell 4.6",
-          algorithm: "keccak384",
-          editions: [
-            { name: "高级版", salt: "csSf5*xlkgYSX,y" },
-            { name: "专业版", salt: "Scfg*ZkvJZc,s,Y" },
-          ],
-        },
-      ];
-
-      // ==========================================
-      // 生成单个激活码
-      // ==========================================
-      function generateCode(machineCode, config) {
-        if (config.algorithm === "md5") {
-          const [prefix, suffix] = config.salt;
-          const hash = md5(prefix + machineCode + suffix);
-          const [start, end] = config.slice;
-          return hash.slice(start, end);
-        }
-        // keccak384
-        return sliceHash(keccak384(machineCode + config.salt));
-      }
-
-      // ==========================================
-      // 生成所有激活码并渲染结果
-      // ==========================================
-      function generateAll(machineCode) {
-        let html = "";
-
-        for (const version of VERSION_CONFIGS) {
-          html += `<span class="version-label">📦 ${version.label}</span>\n`;
-
-          for (const edition of version.editions) {
-            const code = generateCode(machineCode, edition);
-            html += `<span class="code-line">  ${edition.name}：</span>`;
-            html += `<span class="code-value">${code}</span>`;
-            html += `<button class="copy-icon" data-code="${escapeHtml(code)}" title="复制">📋</button>\n`;
-          }
-          html += "\n";
-        }
-
-        return html;
-      }
-
-      function escapeHtml(str) {
-        const div = document.createElement("div");
-        div.textContent = str;
-        return div.innerHTML;
-      }
-
-      // ==========================================
-      // Toast 提示
-      // ==========================================
-      let toastTimer = null;
-      function showToast(msg) {
-        const toast = document.getElementById("toast");
-        toast.textContent = msg;
-        toast.classList.add("show");
-
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
-      }
-
-      // ==========================================
-      // DOM 元素
-      // ==========================================
-      const inputEl = document.getElementById("machineCode");
-      const outputEl = document.getElementById("output");
-      const btnGenerate = document.getElementById("btnGenerate");
-
-      // ==========================================
-      // 生成按钮点击
-      // ==========================================
-      btnGenerate.addEventListener("click", () => {
-        const rawCode = inputEl.value.trim();
-
-        if (!rawCode) {
-          showToast("⚠️ 请先输入机器码");
-          outputEl.classList.remove("show");
-          return;
-        }
-
-        const html = generateAll(rawCode);
-        outputEl.innerHTML = `<pre>${html}</pre>`;
-        outputEl.classList.add("show");
-      });
-
-      // ==========================================
-      // 事件委托：每个激活码后面的复制按钮
-      // ==========================================
-      outputEl.addEventListener("click", async (e) => {
-        const btn = e.target.closest(".copy-icon");
-        if (!btn) return;
-
-        const code = btn.getAttribute("data-code");
-        if (!code) return;
-
-        try {
-          await navigator.clipboard.writeText(code);
-        } catch {
-          const textarea = document.createElement("textarea");
-          textarea.value = code;
-          textarea.style.position = "fixed";
-          textarea.style.opacity = "0";
-          document.body.appendChild(textarea);
-          textarea.select();
-          document.execCommand("copy");
-          document.body.removeChild(textarea);
-        }
-
-        btn.classList.add("copied");
-        const originalHtml = btn.innerHTML;
-        btn.innerHTML = "✓";
-        setTimeout(() => {
-          btn.classList.remove("copied");
-          btn.innerHTML = originalHtml;
-        }, 1500);
-      });
-
-      // ==========================================
-      // 回车快捷键
-      // ==========================================
-      inputEl.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          btnGenerate.click();
-        }
-      });
-    })();
-  </script>
+<header><span class="brand">TERMINAL / KIT</span><span>本地生成 · 不联网</span></header>
+<main><section class="hero"><p class="eyebrow">SSH / OPENWRT</p><h1>SSH 连接助手</h1><p>生成一条可复制的连接命令，再用只读命令排查 OpenWrt。</p></section>
+<div class="grid">
+<section class="panel" aria-labelledby="connect"><h2 id="connect">生成连接命令</h2><p class="sub">不保存凭据，也不会自动发起连接。</p>
+<form id="form" novalidate>
+<div class="fields"><label>主机地址<input id="host" placeholder="192.168.1.1" maxlength="253" spellcheck="false" autocomplete="off"></label><label>用户名<input id="user" value="root" maxlength="64" spellcheck="false" autocomplete="off"></label><label>端口<input id="port" value="22" inputmode="numeric" maxlength="5" autocomplete="off"></label></div>
+<div class="row"><button class="accent" type="submit">生成命令</button><button id="copy" type="button" disabled>复制命令</button></div>
+<p id="message" class="message" role="status"></p>
+<label>连接命令<textarea id="output" readonly rows="2" placeholder="ssh root@192.168.1.1"></textarea></label>
+</form></section>
+<section class="panel" aria-labelledby="diag"><h2 id="diag">OpenWrt 只读排查</h2><p class="sub">在你自己的路由器终端里运行。不会刷机或修改配置。</p>
+<div class="check"><header><h3>查看系统与内核</h3><button type="button" aria-label="复制系统与内核命令" data-copy="version">复制</button></header><pre id="version">cat /etc/openwrt_release; uname -r</pre></div>
+<div class="check"><header><h3>查看分区与挂载</h3><button type="button" aria-label="复制分区与挂载命令" data-copy="storage">复制</button></header><pre id="storage">df -h; lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINT</pre><p>若未安装 lsblk，也可以查看 <code>cat /proc/mounts</code>。</p></div>
+<div class="check"><header><h3>查看晶晨宝盒的固件源</h3><button type="button" aria-label="复制固件源命令" data-copy="source">复制</button></header><pre id="source">uci -q show amlogic | grep firmware_repo</pre><p>没有输出时，可能未安装晶晨宝盒或未配置固件源。</p></div>
+<p class="message" id="diag-message" role="status"></p></section>
+</div></main>
+<footer><span>SSH 连接助手</span><span>纯静态单页 · 无外部依赖</span></footer>
+<script>
+'use strict';
+function buildCommand(rawHost,rawUser,rawPort){
+  let host=rawHost.trim(),user=rawUser.trim(),port=rawPort.trim()||'22';
+  if(!/^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,63}$/.test(user))throw Error('请输入有效的 SSH 用户名。');
+  if(!/^\d{1,5}$/.test(port)||Number(port)<1||Number(port)>65535)throw Error('请输入 1 至 65535 之间的端口。');
+  if(host.startsWith('[')&&host.endsWith(']'))host=host.slice(1,-1);
+  if(host.includes(':')){
+    if(!/^[0-9a-fA-F:.]+$/.test(host))throw Error('请输入有效的 IPv6 地址。');
+    try{new URL('http://['+host+']/');}catch{throw Error('请输入有效的 IPv6 地址。');}
+  }else{
+    const h=host.endsWith('.')?host.slice(0,-1):host;
+    if(!h||h.length>253||!h.split('.').every(s=>/^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$/.test(s)))throw Error('请输入域名或 IP 地址，不要带协议、路径或端口。');
+    if(/^\d+\.\d+\.\d+\.\d+$/.test(h)&&h.split('.').some(s=>Number(s)>255||s.length>3))throw Error('请输入有效的 IPv4 地址。');
+  }
+  return 'ssh '+(Number(port)===22?'':'-p '+Number(port)+' ')+user+'@'+host;
+}
+const by=id=>document.getElementById(id),form=by('form'),msg=by('message'),output=by('output'),copy=by('copy');
+function setMessage(node,value,error=false){node.textContent=value;node.classList.toggle('error',error);}
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  try{output.value=buildCommand(by('host').value,by('user').value,by('port').value);copy.disabled=false;setMessage(msg,'命令已生成。');}
+  catch(err){output.value='';copy.disabled=true;setMessage(msg,err.message,true);}
+});
+for(const id of ['host','user','port'])by(id).addEventListener('input',()=>{copy.disabled=true;output.value='';setMessage(msg,'');});
+async function copyText(text,notice,fallback){
+  try{await navigator.clipboard.writeText(text);setMessage(notice,'已复制。');}
+  catch{fallback();setMessage(notice,'已选中，请手动复制。');}
+}
+copy.addEventListener('click',()=>{if(output.value)copyText(output.value,msg,()=>{output.focus();output.select();});});
+for(const button of document.querySelectorAll('[data-copy]'))button.addEventListener('click',()=>{
+  const el=by(button.dataset.copy);
+  copyText(el.textContent,by('diag-message'),()=>{const r=document.createRange();r.selectNodeContents(el);const s=window.getSelection();s.removeAllRanges();s.addRange(r);});
+});
+</script>
 </body>
 </html>
+
